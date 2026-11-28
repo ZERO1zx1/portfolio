@@ -12,7 +12,6 @@ Personal portfolio for Uuganbayar: a dark, terminal-inspired React experience wi
 ## Local development
 
 ```bash
-cd frontend
 npm install
 npm run dev
 ```
@@ -22,26 +21,24 @@ Open the local URL printed by Vite. Type `start` in the launch screen, or use th
 ## Production build
 
 ```bash
-cd frontend
 npm run build
 npm run preview
 ```
 
-The production output is written to `frontend/dist/`.
+The production output is written to `dist/`.
 
 ## Deploy to Firebase
 
 The hosting configuration serves `dist/` and rewrites application routes to `index.html`.
 
 ```bash
-cd frontend
 firebase deploy
 ```
 
 ## Project structure
 
 ```text
-frontend/
+portfolio/
 ├── src/
 │   ├── components/     reusable portfolio sections
 │   ├── data/            profile, skills, projects, achievements
