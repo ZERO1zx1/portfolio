@@ -1,63 +1,43 @@
-# Uuganbayar — Portfolio
+# Uuganbayar Portfolio
 
-Personal portfolio for Uuganbayar: a dark, terminal-inspired React experience with Mongolian-first content, responsive layouts, project notes, and a small WebGL generative field.
+Personal portfolio website built with React and Vite. The main frontend lives in `frontend/` so the repository can keep a clean, standard project structure.
 
-## Stack
-
-- React 19
-- Vite 8
-- Plain CSS with responsive and reduced-motion support
-- Firebase Hosting
-
-## Local development
+## Run locally
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Type `start` in the launch screen, or use the quick-open action.
-
-## Production build
+## Build and preview
 
 ```bash
+cd frontend
 npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`.
+## Deploy
 
-## Deploy to Firebase
-
-The hosting configuration serves `dist/` and rewrites application routes to `index.html`.
+Firebase Hosting is configured inside `frontend/` and serves its `dist/` output:
 
 ```bash
+cd frontend
 firebase deploy
 ```
 
-## Project structure
+## Structure
 
 ```text
 portfolio/
-├── src/
-│   ├── components/     reusable portfolio sections
-│   ├── data/            profile, skills, projects, achievements
-│   └── styles/          visual system and responsive styles
-├── public/              public assets and generative-art companion files
-├── firebase.json        Firebase Hosting configuration
-└── package.json         scripts and dependencies
+├── frontend/              React/Vite website
+│   ├── src/                components, data, and styles
+│   ├── public/             public assets
+│   ├── firebase.json       Firebase Hosting config
+│   └── package.json        frontend scripts and dependencies
+├── .github/workflows/      CI build verification
+└── README.md
 ```
 
-## Customize
-
-- Page composition: `src/App.jsx`
-- Portfolio content: `src/data/portfolio.js`
-- Sections: `src/components/`
-- Visual system: `src/styles/`
-- Browser icon: `favicon.svg`
-
-Keep project links and contact details verified before publishing changes.
-
-## Assets and security
-
-Do not commit credentials or local environment files. Self-hosted font files and project assets are kept in the repository for predictable rendering.
+The visual design, Mongolian-first content, responsive behavior, and launch experience are intentionally kept together in the frontend app.

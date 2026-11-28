@@ -1,8 +1,9 @@
-node_modules/
-dist/
-.vite/
-.vite-temp/
-.parcel-cache/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.vite-temp/
+frontend/.parcel-cache/
+.firebase/
 .env
 .env.*
 !.env.example
