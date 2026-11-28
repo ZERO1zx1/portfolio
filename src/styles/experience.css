@@ -1,0 +1,1028 @@
+/* Launch terminal and immersive 3D layers. Kept separate from the core system
+   so the portfolio's regular layout remains lightweight and maintainable. */
+
+body.is-booting {
+  overflow: hidden;
+}
+
+.boot-screen {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(24px, 5vw, 72px);
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 50% 105%,
+      rgba(89, 229, 255, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 14% 16%,
+      rgba(182, 156, 255, 0.13),
+      transparent 30%
+    ),
+    #05070b;
+}
+
+.boot-screen::before,
+.boot-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.boot-screen::before {
+  opacity: 0.36;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 72%);
+}
+
+.boot-screen::after {
+  opacity: 0.14;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(255, 255, 255, 0.05) 4px
+  );
+  mix-blend-mode: soft-light;
+}
+
+.boot-environment {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+.generative-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+}
+
+.boot-code-wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  align-content: center;
+  gap: 18px 42px;
+  padding: 8vh 7vw;
+  overflow: hidden;
+  opacity: 0.32;
+  transform: rotate(-4deg) scale(1.12);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+.boot-code-wall span {
+  color: rgba(137, 228, 239, 0.42);
+  font:
+    500 0.67rem/1.4 Consolas,
+    monospace;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  animation: log-flicker 5s ease-in-out infinite;
+  animation-delay: calc(var(--log-index) * -0.37s);
+}
+
+.boot-code-wall span:nth-child(3n) {
+  color: rgba(233, 255, 112, 0.42);
+}
+
+.boot-code-wall span:nth-child(3n + 2) {
+  color: rgba(182, 156, 255, 0.34);
+}
+
+@keyframes log-flicker {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.boot-stars {
+  opacity: 0.08;
+}
+.boot-orbital-system {
+  opacity: 0.18;
+}
+.boot-grid-plane {
+  opacity: 0.16;
+}
+
+.boot-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.76;
+}
+
+.aura-cyan {
+  right: -15vw;
+  bottom: -24vw;
+  width: min(64vw, 900px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(89, 229, 255, 0.17),
+    transparent 67%
+  );
+}
+
+.aura-lime {
+  top: -25vw;
+  left: -23vw;
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(233, 255, 112, 0.09),
+    transparent 68%
+  );
+}
+
+.boot-grid-plane {
+  position: absolute;
+  top: 54%;
+  left: -30%;
+  width: 160%;
+  height: 100%;
+  transform: rotateX(66deg);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(rgba(89, 229, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(89, 229, 255, 0.16) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 68%);
+  animation: grid-drift 13s linear infinite;
+}
+
+.boot-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.48;
+  background-image:
+    radial-gradient(circle at 12% 24%, var(--cyan) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 77% 16%, var(--lime) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 87% 42%, var(--purple) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 24% 72%, var(--pink) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 64% 76%, #fff 0 1px, transparent 1.5px);
+}
+
+.boot-orbital-system {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(82vw, 840px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -44%) rotateX(66deg) rotateZ(-17deg);
+  transform-style: preserve-3d;
+  opacity: 0.76;
+}
+
+.boot-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(89, 229, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: inset 0 0 38px rgba(89, 229, 255, 0.025);
+  animation: orbit-drift 18s linear infinite;
+}
+
+.boot-orbit-ring::after {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: 17%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 18px var(--cyan);
+}
+
+.boot-orbit-ring.ring-two {
+  inset: 17%;
+  border-color: rgba(182, 156, 255, 0.25);
+  animation-direction: reverse;
+  animation-duration: 13s;
+}
+
+.boot-orbit-ring.ring-two::after {
+  top: auto;
+  bottom: 4%;
+  left: auto;
+  right: 20%;
+  background: var(--purple);
+  box-shadow: 0 0 18px var(--purple);
+}
+
+.boot-orbit-ring.ring-three {
+  inset: 32%;
+  border-color: rgba(233, 255, 112, 0.25);
+  animation-duration: 9s;
+}
+
+.boot-orbit-ring.ring-three::after {
+  background: var(--lime);
+  box-shadow: 0 0 18px var(--lime);
+}
+
+.boot-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(30px);
+  background: var(--lime);
+  box-shadow: 0 0 28px 8px rgba(233, 255, 112, 0.22);
+}
+
+.boot-skip {
+  position: absolute;
+  top: clamp(18px, 3vw, 34px);
+  right: clamp(18px, 3vw, 42px);
+  z-index: 4;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background: rgba(10, 13, 18, 0.42);
+  color: var(--text-dimmer);
+  cursor: pointer;
+  font:
+    700 0.66rem Consolas,
+    monospace;
+  letter-spacing: 0.05em;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.boot-skip:hover:not(:disabled) {
+  border-color: rgba(233, 255, 112, 0.5);
+  background: rgba(233, 255, 112, 0.07);
+  color: var(--lime);
+}
+
+.boot-skip:disabled {
+  cursor: wait;
+  opacity: 0.45;
+}
+
+.boot-console-wrap {
+  position: relative;
+  width: min(100%, 710px);
+  min-width: 0;
+  max-width: 710px;
+  perspective: 1600px;
+}
+
+.boot-console-depth {
+  position: absolute;
+  inset: 16px -18px -22px 18px;
+  border: 1px solid rgba(89, 229, 255, 0.14);
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(89, 229, 255, 0.08),
+    rgba(182, 156, 255, 0.035)
+  );
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
+  transform: translateZ(-28px) rotateX(5deg) rotateY(-7deg);
+}
+
+.boot-console {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 21, 29, 0.95),
+    rgba(6, 9, 13, 0.95)
+  );
+  box-shadow:
+    0 36px 120px rgba(0, 0, 0, 0.6),
+    0 0 100px rgba(89, 229, 255, 0.07);
+  backdrop-filter: blur(20px);
+  transform: rotateX(5deg) rotateY(-7deg);
+  transform-style: preserve-3d;
+  animation: console-hover 6.5s ease-in-out infinite;
+}
+
+.boot-console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 24%,
+    transparent 74%,
+    rgba(89, 229, 255, 0.04)
+  );
+}
+
+.boot-console-bar,
+.boot-console-footer {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.boot-console-bar {
+  min-height: 48px;
+  padding: 0 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-dim);
+  font:
+    600 0.65rem Consolas,
+    monospace;
+}
+
+.boot-console-bar > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boot-console-bar > b {
+  justify-self: end;
+  color: var(--cyan);
+  font-size: 0.8rem;
+}
+
+.boot-console-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.boot-console-dots i {
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff7676;
+}
+
+.boot-console-dots i:nth-child(2) {
+  background: #ffd166;
+}
+
+.boot-console-dots i:nth-child(3) {
+  background: #72e596;
+}
+
+.boot-console-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(32px, 6vw, 60px) clamp(24px, 7vw, 62px) 28px;
+}
+
+.boot-overline {
+  margin-bottom: 13px;
+  color: var(--cyan);
+  font:
+    800 0.64rem Consolas,
+    monospace;
+  letter-spacing: 0.14em;
+}
+
+.boot-console h1 {
+  margin-bottom: 15px;
+  font-size: clamp(2.45rem, 6vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+
+.boot-copy {
+  max-width: 500px;
+  margin-bottom: 30px;
+  color: #c7ced9;
+  font-size: clamp(0.95rem, 1.7vw, 1.08rem);
+  overflow-wrap: anywhere;
+}
+
+.boot-command-form {
+  display: grid;
+  gap: 12px;
+}
+
+.boot-command-field {
+  min-height: 60px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(89, 229, 255, 0.38);
+  border-radius: 11px;
+  background: rgba(3, 7, 10, 0.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(89, 229, 255, 0.025),
+    0 0 34px rgba(89, 229, 255, 0.045);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.boot-command-field:focus-within {
+  border-color: var(--cyan);
+  box-shadow:
+    0 0 0 3px rgba(89, 229, 255, 0.11),
+    0 0 34px rgba(89, 229, 255, 0.09);
+}
+
+.boot-command-field > span {
+  flex: 0 0 auto;
+  color: var(--lime);
+  font:
+    700 clamp(0.64rem, 1.2vw, 0.76rem) Consolas,
+    monospace;
+}
+
+.boot-command-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font:
+    600 0.9rem Consolas,
+    monospace;
+}
+
+.boot-command-field input::placeholder {
+  color: #657184;
+  opacity: 1;
+}
+
+.boot-command-field input:disabled {
+  cursor: wait;
+}
+
+.boot-caret {
+  width: 8px;
+  height: 19px;
+  flex: 0 0 auto;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(89, 229, 255, 0.9);
+  animation: blink 1s steps(1) infinite;
+}
+
+.boot-command-help,
+.boot-live-status {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.74rem;
+}
+
+.boot-command-help kbd {
+  padding: 2px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #dce3ec;
+  font:
+    600 0.68rem Consolas,
+    monospace;
+}
+
+.boot-launch-button {
+  width: fit-content;
+  min-height: 47px;
+  margin-top: 5px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid rgba(233, 255, 112, 0.65);
+  border-radius: 10px;
+  background: var(--lime);
+  color: #11150c;
+  cursor: pointer;
+  font:
+    800 0.72rem Consolas,
+    monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(233, 255, 112, 0.14);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.boot-launch-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 38px rgba(233, 255, 112, 0.24);
+}
+
+.boot-launch-button:disabled {
+  cursor: wait;
+}
+
+.boot-load-area {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 420ms ease,
+    margin-top 420ms ease,
+    opacity 260ms ease;
+}
+
+.boot-screen.is-loading .boot-command-form {
+  opacity: 0.55;
+}
+
+.boot-screen.is-loading .boot-load-area {
+  max-height: 115px;
+  margin-top: 25px;
+  opacity: 1;
+}
+
+.boot-load-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.boot-load-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--lime), var(--cyan), var(--purple));
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+.boot-screen.is-loading .boot-load-track i {
+  width: 100%;
+  transition: width 1350ms cubic-bezier(0.22, 0.78, 0.24, 1);
+}
+
+.boot-log-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  color: var(--text-dim);
+  font:
+    600 0.64rem Consolas,
+    monospace;
+}
+
+.boot-log-lines span {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.boot-screen.is-loading .boot-log-lines span {
+  animation: log-in 230ms ease forwards;
+}
+
+.boot-screen.is-loading .boot-log-lines span:nth-child(2) {
+  animation-delay: 340ms;
+}
+
+.boot-screen.is-loading .boot-log-lines span:nth-child(3) {
+  animation-delay: 680ms;
+}
+
+.boot-live-status {
+  min-height: 1.5em;
+  margin-top: 21px;
+  color: var(--cyan);
+  font:
+    600 0.72rem Consolas,
+    monospace;
+}
+
+.boot-console-footer {
+  min-height: 34px;
+  padding: 0 15px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim);
+  font:
+    600 0.6rem Consolas,
+    monospace;
+}
+
+.boot-console-footer span:first-child {
+  color: var(--lime);
+}
+
+.boot-console-footer span:last-child {
+  justify-self: end;
+}
+
+.boot-console-footer i {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 9px var(--lime);
+}
+
+.boot-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgba(187, 197, 211, 0.5);
+  font:
+    700 0.58rem Consolas,
+    monospace;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.boot-footer span {
+  margin-inline: 9px;
+  color: var(--lime);
+}
+
+/* The first portfolio scene continues the spatial language from the launcher
+   without requiring a large WebGL dependency. */
+.hero {
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 13%;
+  right: -16%;
+  width: min(56vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(89, 229, 255, 0.065),
+    transparent 68%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.hero-copy .eyebrow {
+  padding: 7px 10px;
+  border: 1px solid rgba(233, 255, 112, 0.16);
+  border-radius: 999px;
+  background: rgba(233, 255, 112, 0.035);
+}
+
+.hero-intro strong {
+  color: var(--lime);
+}
+
+.hero-visual {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.terminal-horizon {
+  position: absolute;
+  bottom: -25%;
+  left: -26%;
+  width: 152%;
+  height: 70%;
+  border-top: 1px solid rgba(89, 229, 255, 0.22);
+  background-image:
+    linear-gradient(rgba(89, 229, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(89, 229, 255, 0.1) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent 70%);
+  transform: rotateX(66deg) translateZ(-130px);
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.terminal-shadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 6%;
+  left: 11%;
+  width: 76%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  filter: blur(23px);
+  transform: translateZ(-80px) rotateX(72deg);
+  pointer-events: none;
+}
+
+.terminal-card {
+  --terminal-rotate-x: 2deg;
+  --terminal-rotate-y: -4deg;
+  transform: perspective(1200px) rotateY(var(--terminal-rotate-y))
+    rotateX(var(--terminal-rotate-x)) translateZ(20px);
+  transform-style: preserve-3d;
+  transition:
+    transform 150ms ease-out,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.terminal-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.56;
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.09),
+      transparent 19%,
+      transparent 76%,
+      rgba(89, 229, 255, 0.06)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(255, 255, 255, 0.026) 4px
+    );
+  pointer-events: none;
+}
+
+.terminal-card:hover {
+  border-color: rgba(89, 229, 255, 0.42);
+  box-shadow:
+    0 48px 110px rgba(0, 0, 0, 0.58),
+    0 0 100px rgba(89, 229, 255, 0.1);
+}
+
+.terminal-topbar,
+.terminal-body,
+.terminal-footer {
+  z-index: 1;
+}
+
+.terminal-body {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.014),
+    transparent 42%
+  );
+}
+
+.terminal-output {
+  border-left-width: 2px;
+  box-shadow: inset 12px 0 28px rgba(89, 229, 255, 0.025);
+}
+
+.orbit {
+  transform-style: preserve-3d;
+}
+
+.orbit-one {
+  border-color: rgba(89, 229, 255, 0.13);
+  transform: rotateX(68deg) rotateZ(-16deg) translateZ(-60px);
+  animation: hero-orbit-one 25s linear infinite;
+}
+
+.orbit-two {
+  border-color: rgba(182, 156, 255, 0.16);
+  transform: rotateX(68deg) rotateZ(32deg) translateZ(-30px);
+  animation: hero-orbit-two 18s linear infinite;
+}
+
+.floating-tag,
+.learning-now {
+  transform-style: preserve-3d;
+}
+
+.tag-code {
+  transform: translateZ(62px) rotateY(10deg);
+  animation: tag-code-float 5s ease-in-out infinite;
+}
+
+.tag-music {
+  transform: translateZ(55px) rotateY(-10deg);
+  animation: tag-music-float 6s 1s ease-in-out infinite;
+}
+
+.learning-now {
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateZ(72px) rotateY(8deg);
+}
+
+.learning-now::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 42%
+  );
+  pointer-events: none;
+}
+
+@keyframes hero-orbit-one {
+  to {
+    transform: rotateX(68deg) rotateZ(344deg) translateZ(-60px);
+  }
+}
+
+@keyframes hero-orbit-two {
+  to {
+    transform: rotateX(68deg) rotateZ(-328deg) translateZ(-30px);
+  }
+}
+
+@keyframes tag-code-float {
+  50% {
+    transform: translateY(-12px) translateZ(62px) rotateY(10deg);
+  }
+}
+
+@keyframes tag-music-float {
+  50% {
+    transform: translateY(-12px) translateZ(55px) rotateY(-10deg);
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    background-position:
+      0 54px,
+      54px 0;
+  }
+}
+
+@keyframes orbit-drift {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes console-hover {
+  50% {
+    transform: translateY(-7px) rotateX(6deg) rotateY(-5deg);
+  }
+}
+
+@keyframes log-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .boot-screen {
+    padding: 24px 16px 54px;
+  }
+
+  .boot-console-wrap {
+    width: 100%;
+  }
+
+  .boot-console-depth {
+    inset: 11px -7px -12px 8px;
+  }
+
+  .boot-console {
+    border-radius: 16px;
+    transform: none;
+  }
+
+  .boot-console-body {
+    padding: 31px 20px 22px;
+  }
+
+  .boot-console h1 {
+    font-size: clamp(2.25rem, 12vw, 3.1rem);
+  }
+
+  .boot-console-bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding-inline: 13px;
+  }
+
+  .boot-command-field {
+    min-height: 56px;
+    padding-inline: 11px;
+    gap: 7px;
+  }
+
+  .boot-command-field > span {
+    font-size: 0.57rem;
+  }
+
+  /* Avoid mobile-browser focus zoom when the launcher input receives focus. */
+  .boot-command-field input {
+    font-size: 16px;
+  }
+
+  .boot-launch-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .boot-orbital-system {
+    width: 130vw;
+    transform: translate(-50%, -40%) rotateX(66deg) rotateZ(-17deg);
+  }
+
+  .boot-footer {
+    bottom: 16px;
+    font-size: 0.49rem;
+  }
+
+  .hero::before {
+    right: -60%;
+    width: 130vw;
+  }
+
+  .terminal-horizon {
+    bottom: -12%;
+    opacity: 0.6;
+  }
+
+  .terminal-shadow {
+    bottom: 2%;
+  }
+
+  .orbit-one,
+  .orbit-two {
+    transform: rotateX(68deg) translateZ(-30px);
+  }
+}
+
+@media (max-width: 720px) {
+  .terminal-card,
+  .terminal-card:hover {
+    transform: none;
+  }
+
+  .tag-code,
+  .tag-music {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-grid-plane,
+  .boot-orbit-ring,
+  .boot-console,
+  .boot-caret,
+  .boot-screen.is-loading .boot-log-lines span {
+    animation: none;
+  }
+
+  .boot-screen.is-loading .boot-load-track i {
+    transition-duration: 1ms;
+  }
+
+  .orbit-one,
+  .orbit-two,
+  .tag-code,
+  .tag-music {
+    animation: none;
+  }
+}
