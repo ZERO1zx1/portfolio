@@ -24,7 +24,7 @@ Firebase Hosting is configured inside `frontend/` and serves its `dist/` output:
 
 ```bash
 cd frontend
-firebase deploy
+firebase deploy --project lightdevs --only hosting
 ```
 
 ## Structure
@@ -33,11 +33,11 @@ firebase deploy
 portfolio/
 ├── frontend/              React/Vite website
 │   ├── src/                components, data, and styles
-│   ├── public/             public assets
+│   ├── output/             hosted project assets, CV, and fonts
 │   ├── firebase.json       Firebase Hosting config
 │   └── package.json        frontend scripts and dependencies
 ├── .github/workflows/      CI build verification
 └── README.md
 ```
 
-The visual design, Mongolian-first content, responsive behavior, and launch experience are intentionally kept together in the frontend app.
+The portfolio opens directly into a Mongolian-first home page. Project preview credits are in `frontend/output/work/NOTICES.txt`. Firebase Hosting uses `frontend/dist/`; the standalone Signal Garden page and its documentation are copied to that directory during build. The GitHub workflow verifies the build but does not deploy.
