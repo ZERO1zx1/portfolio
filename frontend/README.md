@@ -1,6 +1,6 @@
 # Uuganbayar — Portfolio
 
-Personal portfolio for Uuganbayar: a dark, terminal-inspired React experience with Mongolian-first content, responsive layouts, project notes, and a small WebGL generative field.
+Personal portfolio for Uuganbayar: a Mongolian-first React portfolio with selected projects, a CV, and an accessible contact section.
 
 ## Stack
 
@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Type `start` in the launch screen, or use the quick-open action.
+Open the local URL printed by Vite.
 
 ## Production build
 
@@ -43,7 +43,7 @@ portfolio/
 │   ├── components/     reusable portfolio sections
 │   ├── data/            profile, skills, projects, achievements
 │   └── styles/          visual system and responsive styles
-├── public/              public assets and generative-art companion files
+├── assets/              hosted project assets, CV, certificates, and fonts
 ├── firebase.json        Firebase Hosting configuration
 └── package.json         scripts and dependencies
 ```
@@ -55,6 +55,7 @@ portfolio/
 - Sections: `src/components/`
 - Visual system: `src/styles/`
 - Browser icon: `favicon.svg`
+- Editable CV source: `docs/cv-mn.html`; published PDF: `assets/pdf/Uuganbayar-CV.pdf`
 
 Keep project links and contact details verified before publishing changes.
 

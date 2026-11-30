@@ -132,12 +132,13 @@ export default function App() {
           <div><p className="code kicker">02 / ABOUT</p><h2 id="about-title">Миний тухай<span className="point">.</span></h2></div>
           <div>
             <p className="about-lede">Би Лхагвадоржийн Ууганбаяр, GitHub дээр Light (@ZERO1zx1).</p>
-            <p>2024 оноос Python-оор бие даан программчлал сурч эхэлсэн. 2026 онд iCode Academy-ийн Frontend Development сургалтыг төгсөж, одоо веб интерфэйс, desktop хэрэгсэл, AI агентын ажлын урсгал дээр төвлөрч байна.</p>
+            <p>2024 онд Python-оор программчлал бие даан сурч эхэлсэн. 2026 оны гуравдугаар сард Discord бот хийж эхлээд, зун нь iCode Academy-ийн хоёр сарын Frontend Development сургалтыг төгссөн. Одоо веб интерфэйс, desktop хэрэгсэл, AI агентын ажлын урсгал дээр ажиллаж байна.</p>
             <ul className="about-facts">
-              <li><strong>Хэрэглэдэг хэрэгсэл:</strong> VoltTray дээр Windows, Linux-ийн tray цэснээс төхөөрөмжийн цэнэг харах апп бүтээж байна.</li>
+              <li><strong>Desktop төсөл:</strong> VoltTray дээр Windows, Linux-ийн tray цэснээс төхөөрөмжийн цэнэг харах апп бүтээж байна.</li>
               <li><strong>Нээлттэй эх:</strong> AI Agents in Depth номын 10 бүлэг, техникийн зургуудыг монголчилсон. Орчуулгын PR эх төсөлд нэгтгэгдсэн.</li>
-              <li><strong>Багийн ажил:</strong> NASA Space Apps-ийн PARALLAX X багт Ангараг ба Монголын Говийн газрын хэлбэрийг харьцуулах төсөл дээр ажилласан.</li>
+              <li><strong>Багийн ажил:</strong> NASA Space Apps-ийн PARALLAX X багтай Ангараг, Монголын Говийн газрын хэлбэрийг харьцуулах судалгаа хийж, төслийн контекстийг бэлтгэсэн.</li>
             </ul>
+            <p><strong>2026 оны амжилт, оролцоо:</strong> Haruul Zangi CTF-ийн наймдугаар сарын 22–23-ны шалгаруулалтад багийн дүнгээр 57-р байр. Аравдугаар сарын 24-нд Hacktoberfest Hack Day Ulaanbaatar x erxes Hub-д оролцсон.</p>
             <p>Ажилладаг жижиг хувилбараар эхэлж, туршилтаар шалгаад, юуг шийдсэн болон юу дутууг баримтжуулахыг зорьдог.</p>
             <div className="about-links" id="skills"><a href={profile.github}>GitHub <Arrow diag/></a><a id="resume" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a></div>
             <details className="achievements" id="achievements">
