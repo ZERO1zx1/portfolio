@@ -129,11 +129,17 @@ export default function App() {
 
       <section className="about" id="about" aria-labelledby="about-title">
         <div className="wrap about-grid">
-          <div><p className="code kicker">02 / ABOUT</p><h2 id="about-title">Би яаж<br/>ажилладаг вэ<span className="point">?</span></h2></div>
+          <div><p className="code kicker">02 / ABOUT</p><h2 id="about-title">Миний тухай<span className="point">.</span></h2></div>
           <div>
-            <p className="about-lede">Жижиг хувилбараар эхэлж, ажиллаж байгааг нь шалгаад, дараа нь сайжруулдаг.</p>
-            <p>Python-оор автоматжуулалт, React-аар интерфэйс, Rust, Tauri-аар desktop хэрэгсэл туршдаг. Монгол хэлээр техникийн материал бэлдэх нь надад технологи бүтээхийн адил сонирхолтой.</p>
-            <div className="about-links" id="skills"><a href={profile.github}>GitHub <Arrow diag/></a><a href="/signal-garden.html">Signal Garden <Arrow diag/></a><a id="resume" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a></div>
+            <p className="about-lede">Би Лхагвадоржийн Ууганбаяр, GitHub дээр Light (@ZERO1zx1).</p>
+            <p>2024 оноос Python-оор бие даан программчлал сурч эхэлсэн. 2026 онд iCode Academy-ийн Frontend Development сургалтыг төгсөж, одоо веб интерфэйс, desktop хэрэгсэл, AI агентын ажлын урсгал дээр төвлөрч байна.</p>
+            <ul className="about-facts">
+              <li><strong>Хэрэглэдэг хэрэгсэл:</strong> VoltTray дээр Windows, Linux-ийн tray цэснээс төхөөрөмжийн цэнэг харах апп бүтээж байна.</li>
+              <li><strong>Нээлттэй эх:</strong> AI Agents in Depth номын 10 бүлэг, техникийн зургуудыг монголчилсон. Орчуулгын PR эх төсөлд нэгтгэгдсэн.</li>
+              <li><strong>Багийн ажил:</strong> NASA Space Apps-ийн PARALLAX X багт Ангараг ба Монголын Говийн газрын хэлбэрийг харьцуулах төсөл дээр ажилласан.</li>
+            </ul>
+            <p>Ажилладаг жижиг хувилбараар эхэлж, туршилтаар шалгаад, юуг шийдсэн болон юу дутууг баримтжуулахыг зорьдог.</p>
+            <div className="about-links" id="skills"><a href={profile.github}>GitHub <Arrow diag/></a><a id="resume" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a></div>
             <details className="achievements" id="achievements">
               <summary>Хакатон ба сертификат</summary>
               <ul><li><a href="/certificates/nasa-space-apps-2026-clean.png">NASA Space Apps Challenge 2026 <Arrow diag/></a></li><li><a href="/certificates/hacktoberfest-2026-clean.png">Hacktoberfest Hack Day Ulaanbaatar <Arrow diag/></a></li></ul>
@@ -144,9 +150,12 @@ export default function App() {
 
       <section className="wrap contact" id="contact" aria-labelledby="contact-title">
         <p className="code kicker">03 / CONTACT</p>
-        <h2 id="contact-title">Хамтрах санаа байна уу<span className="point">?</span></h2>
-        <p>Веб, AI агент, эсвэл Монгол хэл дээрх нээлттэй төсөл байвал танилцъя.</p>
-        <a className="primary" href={`mailto:${profile.email}`}>Имэйл бичих <Arrow diag/></a>
+        <h2 id="contact-title">Холбогдох<span className="point">.</span></h2>
+        <p>Хамтрах санал, ажил эсвэл төслийн асуулт байвал бичээрэй.</p>
+        <div className="contact-actions">
+          <a className="primary contact-email" href={`mailto:${profile.email}`} aria-label={`Имэйл бичих: ${profile.email}`}>{profile.email} <Arrow diag/></a>
+          <a className="secondary" href={profile.github}>GitHub <Arrow diag/></a>
+        </div>
       </section>
     </main>
     <footer className="wrap footer"><Brand/><span className="code">УУГАНБАЯР · 2026</span><a href="#home">Дээш буцах ↑</a></footer>

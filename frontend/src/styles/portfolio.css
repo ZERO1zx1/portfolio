@@ -14,3 +14,11 @@
 @media(max-width:350px){.wrap{width:calc(100% - 26px)}h1{font-size:clamp(2.6rem,14vw,3.25rem)}.footer .code{display:none}.header nav{gap:8px}.work-visual{height:205px}}
 @media(prefers-reduced-motion:no-preference){.primary,.secondary{transition:background-color .16s ease}}
 .achievements{margin-top:11px;font-size:.83rem}.achievements summary{cursor:pointer;font-weight:650;max-width:max-content}.achievements ul{margin:7px 0 0;padding-left:1.25rem}.achievements li+li{margin-top:4px}.achievements a{color:var(--blue);text-underline-offset:3px}.achievements svg{vertical-align:-3px}
+
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact-email{max-width:100%;overflow-wrap:anywhere}
+.contact-email svg{flex:none}
+
+.about-facts{list-style:none;padding:0;margin:19px 0;display:grid;gap:9px;color:var(--quiet);font-size:.91rem}
+.about-facts li{border-left:2px solid #9ea9e0;padding-left:11px;line-height:1.5}
+.about-facts strong{color:var(--ink)}
