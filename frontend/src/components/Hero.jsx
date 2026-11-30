@@ -141,14 +141,6 @@ export default function Hero() {
               GitHub <span aria-hidden="true">↗</span>
               <span className="sr-only"> (шинэ цонхонд нээгдэнэ)</span>
             </a>
-            <a
-              className="hero-cv-link"
-              href="/signal-garden.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Generative lab <span aria-hidden="true">↗</span>
-            </a>
           </div>
           <ul className="hero-meta" aria-label="Товч мэдээлэл">
             <li>
