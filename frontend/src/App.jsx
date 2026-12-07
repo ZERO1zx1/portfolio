@@ -1,3 +1,4 @@
+import Terminal from "./Terminal";
 import { projects, profile } from "./data/portfolio";
 
 const work = [
@@ -110,6 +111,7 @@ export default function App() {
               </div>
             </div>
           </div>
+          <Terminal github={profile.github}/>
           <div className="terminal-foot code"><span><i aria-hidden="true"/> МОНГОЛ · UTC+8</span><span>PORTFOLIO / 2026</span></div>
         </div>
       </section>

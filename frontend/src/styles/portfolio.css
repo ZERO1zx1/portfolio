@@ -55,3 +55,39 @@
  .hero-actions{gap:8px}
  .hero-actions .primary,.hero-actions .secondary{padding-inline:10px}
 }
+
+.portfolio-console{margin:0;padding:20px clamp(15px,3.7vw,48px) 24px;border-top:1px solid #354539;background:#101912;color:var(--ink)}
+.console-head,.console-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.console-head{margin-bottom:12px}
+.console-head h2{font:750 clamp(.96rem,2vw,1.2rem)/1.2 var(--mono);letter-spacing:-.035em}
+.console-head h2 span{color:var(--accent);margin-right:3px}
+.console-local{font-size:.62rem;color:#a2bdab;border:1px solid #435e48;padding:3px 6px;border-radius:3px}
+.console-output{min-height:48px;max-height:208px;overflow:auto;scrollbar-color:#436548 #09110c;overflow-wrap:anywhere;background:#09110c;border:1px solid #354539;border-bottom:0;border-radius:5px 5px 0 0;padding:12px 15px;color:#c0d1c3;font:500 .83rem/1.55 var(--mono)}
+.console-output a,.console-command,.console-welcome strong,.console-entry strong{color:var(--accent)}
+.console-output a{display:inline-block;padding-block:2px;text-underline-offset:3px}
+.console-entry+.console-entry{margin-top:8px;border-top:1px solid #2c3b32;padding-top:8px}
+.console-command{margin-bottom:3px;font-weight:750}
+.console-help,.console-links{margin:0;padding:0;list-style:none}
+.console-help div{display:grid;grid-template-columns:9ch minmax(0,1fr);gap:8px}
+.console-help dt{color:#e4fce1}.console-help dd{margin:0}
+.console-form{display:flex;align-items:center;gap:8px;padding:5px 5px 5px 13px;min-height:52px;border:1px solid #44604a;border-radius:0 0 5px 5px;background:#0c160f}
+.console-form:focus-within{border-color:#83bf7d}
+.console-prompt{color:var(--accent);font:700 .83rem/1 var(--mono);white-space:nowrap}
+.console-form input{flex:1;min-width:0;min-height:38px;padding:4px;background:transparent;border:0;color:#ecf8ed;font:500 1rem/1.2 var(--mono);caret-color:var(--accent)}
+.console-form input::placeholder{color:#8a9a8e}
+.console-form input:focus-visible{outline:0}
+.console-form button,.console-shortcuts button{font:700 .76rem/1.2 var(--mono);border-radius:4px;min-height:36px;cursor:pointer;white-space:nowrap}
+.console-form button{border:1px solid var(--accent);background:var(--accent);color:#102214;padding:6px 9px}
+.console-form button:hover{background:#d0ffc4}
+.console-footer{margin-top:10px}
+.console-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.console-shortcuts button{border:1px solid #435e48;background:transparent;color:#e3f2e6;padding:6px 8px}
+.console-shortcuts button:hover{background:#203b25}
+.console-tip{font-size:.75rem;color:#a2b2a6}
+.console-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:690px){
+ .portfolio-console{padding:15px 12px 17px}
+ .console-output{padding:10px}
+ .console-form button,.console-shortcuts button{min-height:44px}
+}
+@media(max-width:410px){.console-host{display:none}}
