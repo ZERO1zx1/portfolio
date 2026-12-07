@@ -22,3 +22,28 @@
 .about-facts{list-style:none;padding:0;margin:19px 0;display:grid;gap:9px;color:var(--quiet);font-size:.91rem}
 .about-facts li{border-left:2px solid #9ea9e0;padding-left:11px;line-height:1.5}
 .about-facts strong{color:var(--ink)}
+
+/* The first screen doubles as a quick index for a portfolio review. */
+.hero{min-height:0;padding-block:clamp(44px,6.7vw,96px);grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr)}
+.hero h1{font-size:clamp(2.75rem,7.15vw,7rem)}
+.hero-lede{max-width:32ch;line-height:1.25}
+.hero-github{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding-inline:9px;font-weight:700;font-size:.89rem;color:var(--blue);text-underline-offset:4px}
+.hero-work{min-width:0;background:#192a98;color:#fbfbff;border-radius:12px;padding:clamp(16px,2.5vw,32px);box-shadow:0 12px 30px #18246024}
+.hero-work-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff50;padding-bottom:12px}
+.hero-work-heading h2{font-size:1.18rem;letter-spacing:-.025em;line-height:1.3}
+.hero-work-heading .code,.hero-work-no{color:#c8ff67}
+.hero-work-list{list-style:none;padding:0;margin:0}
+.hero-work-list li+li{border-top:1px solid #ffffff3b}
+.hero-work-list a{display:grid;grid-template-columns:22px minmax(0,1fr) 17px;align-items:center;gap:10px;min-height:62px;padding:8px 2px;text-decoration:none;border-radius:4px}
+.hero-work-list a:hover{background:#ffffff14}
+.hero-work-list a:focus-visible{outline-color:#c8ff67;outline-offset:2px}
+.hero-work-list strong,.hero-work-list small{display:block;overflow-wrap:anywhere}
+.hero-work-list strong{font-size:1rem}
+.hero-work-list small{color:#e0e5ff;font-size:.77rem}
+.work-card{scroll-margin-top:24px}
+@media(max-width:690px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:36px 30px;gap:24px}
+  .hero-actions{gap:8px}
+  .hero-actions .primary,.hero-actions .secondary{padding-inline:10px}
+  .hero-github{padding-inline:4px}
+}
