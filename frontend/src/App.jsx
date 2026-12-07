@@ -31,31 +31,20 @@ function Brand() {
   return <a className="brand" href="#home" aria-label="Light · Нүүр"><span className="brand-mark" aria-hidden="true">L<span>.</span></span><span>LIGHT<span className="brand-period">.</span></span></a>;
 }
 
-const quickWork = [
-  { id: "volttray", name: "VoltTray", detail: "React, Rust · Windows / Linux" },
-  { id: "book", name: "AI Agents in Depth", detail: "Монгол орчуулга · PR #1157" },
-  { id: "parallax", name: "PARALLAX X", detail: "NASA Space Apps · Багийн төсөл" },
-];
-
-function QuickWork() {
+function HeroIdentity() {
   return (
-    <aside className="hero-work" aria-labelledby="hero-work-title">
-      <div className="hero-work-heading">
-        <h2 id="hero-work-title">Төслийн товч</h2>
-        <span className="code" aria-hidden="true">01–03</span>
+    <div className="hero-identity">
+      <div className="identity-mark" aria-hidden="true">
+        <svg viewBox="0 0 112 112" width="112" height="112">
+          <rect x="5" y="5" width="102" height="102" rx="22" fill="none" stroke="currentColor" strokeOpacity=".36"/>
+          <path d="M35 28h13v44h25v13H35Z" fill="currentColor"/>
+          <circle cx="79" cy="42" r="7" fill="#c8ff67"/>
+          <path d="M79 25v7m0 20v7M62 42h7m20 0h7" stroke="#c8ff67" strokeWidth="1.3"/>
+        </svg>
       </div>
-      <ol className="hero-work-list">
-        {quickWork.map(({ id, name, detail }, index) => (
-          <li key={id}>
-            <a href={`#${id}`}>
-              <span className="code hero-work-no" aria-hidden="true">0{index + 1}</span>
-              <span><strong>{name}</strong><small>{detail}</small></span>
-              <Arrow />
-            </a>
-          </li>
-        ))}
-      </ol>
-    </aside>
+      <div className="identity-name"><span>LIGHT</span><span aria-hidden="true">.</span></div>
+      <div className="identity-handle code">@ZERO1zx1</div>
+    </div>
   );
 }
 
@@ -111,7 +100,7 @@ export default function App() {
             <a className="hero-github" href={profile.github}>GitHub <Arrow diag/></a>
           </div>
         </div>
-        <QuickWork/>
+        <HeroIdentity/>
       </section>
 
       <section className="work wrap" id="projects" aria-labelledby="work-title">
