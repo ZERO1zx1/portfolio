@@ -1,3 +1,4 @@
+import Terminal from "./Terminal";
 import { projects, profile } from "./data/portfolio";
 
 const work = [
@@ -31,34 +32,24 @@ function Brand() {
   return <a className="brand" href="#home" aria-label="Light · Нүүр"><span className="brand-mark" aria-hidden="true">L<span>.</span></span><span>LIGHT<span className="brand-period">.</span></span></a>;
 }
 
-function Orbit() {
-  return <div className="orbit" aria-hidden="true">
-    <div className="orbit-label"><span>FIG. 01</span><span>WORK IN PROGRESS</span></div>
-    <svg className="orbit-figure" viewBox="0 0 460 330" fill="none">
-      <defs>
-        <pattern id="small-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" stroke="#b5bdff" strokeOpacity=".19"/></pattern>
-        <linearGradient id="orb-grad" x1="80" y1="44" x2="364" y2="308" gradientUnits="userSpaceOnUse"><stop stopColor="#f8f5ff"/><stop offset="1" stopColor="#8b9bff"/></linearGradient>
-      </defs>
-      <rect x="24" y="10" width="412" height="290" fill="url(#small-grid)"/>
-      <path d="M24 155h412M230 10v290" stroke="#ccd2ff" strokeOpacity=".32" strokeDasharray="3 7"/>
-      <g transform="translate(230 155) rotate(-27)" stroke="url(#orb-grad)">
-        <ellipse rx="168" ry="78" strokeOpacity=".74"/>
-        <ellipse rx="168" ry="57" strokeOpacity=".55"/>
-        <ellipse rx="168" ry="32" strokeOpacity=".42"/>
-        <ellipse rx="168" ry="12" strokeOpacity=".33"/>
-        <ellipse rx="145" ry="100" transform="rotate(55)" strokeOpacity=".68"/>
-        <ellipse rx="141" ry="69" transform="rotate(55)" strokeOpacity=".49"/>
-        <ellipse rx="135" ry="46" transform="rotate(55)" strokeOpacity=".38"/>
-        <ellipse rx="126" ry="21" transform="rotate(55)" strokeOpacity=".28"/>
-        <circle cx="-164" cy="17" r="5" fill="#f9fbff"/>
-        <circle cx="103" cy="-61" r="4" fill="#c8ff67" stroke="#c8ff67"/>
-        <circle cx="65" cy="107" r="4" fill="#f9fbff"/>
-        <path d="M-26 0h52M0-26v52M-14-14l28 28m0-28-28 28" strokeWidth="1.4"/>
-      </g>
-      <g fill="#eef0ff" fontSize="10" fontFamily="monospace"><text x="26" y="323">INPUT</text><text x="392" y="323">OUTPUT</text></g>
-    </svg>
-    <div className="orbit-foot"><span>ULAANBAATAR / MN</span><span>47.92° N</span></div>
-  </div>;
+const asciiLogo = Array.from({length:15}, (_, y) =>
+  Array.from({length:29}, (_, x) => {
+    if ((x >= 4 && x < 9 && y >= 2 && y < 13) ||
+        (x >= 4 && x < 20 && y >= 10 && y < 13)) return "#%@+"[(x * 7 + y * 5) % 4];
+    const spark = Math.abs(x - 22) + 2 * Math.abs(y - 5);
+    if (spark < 5) return spark === 0 ? "@" : "+";
+    return " ";
+  }).join("")
+).join("\n");
+
+function HeroIdentity() {
+  return (
+    <div className="hero-identity">
+      <pre className="identity-ascii" aria-hidden="true">{asciiLogo}</pre>
+      <span className="identity-name">LIGHT<span>.</span></span>
+      <span className="identity-handle code">@ZERO1zx1</span>
+    </div>
+  );
 }
 
 function Visual({ item }) {
@@ -102,17 +93,27 @@ export default function App() {
     </header>
     <main id="main">
       <section className="hero wrap" aria-labelledby="title">
-        <div className="hero-copy">
-          <p className="code hero-kicker"><span className="dot"/> УЛААНБААТАР · МОНГОЛ</p>
-          <h1 id="title">Ууганбаяр<span className="point">.</span></h1>
-          <p className="hero-lede">Хэрэгтэй жижиг хэрэгсэл, AI агент, веб систем бүтээдэг.</p>
-          <p className="hero-note">Би бие даан суралцдаг хөгжүүлэгч. Туршсан санаагаа ажилладаг зүйл болгоод, код болон сурсан зүйлээ нээлттэй хуваалцдаг.</p>
-          <div className="hero-actions">
-            <a className="primary" href="#projects">Төслүүдийг үзэх <Arrow/></a>
-            <a className="secondary" href="/pdf/Uuganbayar-CV.pdf">CV татах <Arrow diag/></a>
+        <div className="hero-terminal">
+          <div className="terminal-bar" aria-hidden="true">
+            <span><b>›_</b> light@portfolio: ~</span><span>01 / PROFILE</span>
           </div>
+          <div className="terminal-body">
+            <HeroIdentity/>
+            <div className="hero-copy">
+              <p className="code hero-kicker" aria-hidden="true"><span>$</span> whoami<span className="terminal-cursor">_</span></p>
+              <h1 id="title">Ууганбаяр<span className="point">.</span></h1>
+              <p className="hero-lede">Веб интерфэйс ба жижиг хэрэгсэл бүтээдэг хөгжүүлэгч.</p>
+              <p className="hero-note">React, TypeScript, Python дээр ажилладаг. Зайнаас ажиллах болон нээлттэй эхийн төсөлд хамтрах боломж хайж байна.</p>
+              <div className="hero-actions">
+                <a className="primary" href="#projects">Төслүүдийг үзэх <Arrow/></a>
+                <a className="secondary" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a>
+                <a className="hero-github" href={profile.github}>GitHub <Arrow diag/></a>
+              </div>
+            </div>
+          </div>
+          <Terminal github={profile.github}/>
+          <div className="terminal-foot code"><span><i aria-hidden="true"/> МОНГОЛ · UTC+8</span><span>PORTFOLIO / 2026</span></div>
         </div>
-        <Orbit/>
       </section>
 
       <section className="work wrap" id="projects" aria-labelledby="work-title">
