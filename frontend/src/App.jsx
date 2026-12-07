@@ -31,19 +31,22 @@ function Brand() {
   return <a className="brand" href="#home" aria-label="Light · Нүүр"><span className="brand-mark" aria-hidden="true">L<span>.</span></span><span>LIGHT<span className="brand-period">.</span></span></a>;
 }
 
+const asciiLogo = Array.from({length:15}, (_, y) =>
+  Array.from({length:29}, (_, x) => {
+    if ((x >= 4 && x < 9 && y >= 2 && y < 13) ||
+        (x >= 4 && x < 20 && y >= 10 && y < 13)) return "#%@+"[(x * 7 + y * 5) % 4];
+    const spark = Math.abs(x - 22) + 2 * Math.abs(y - 5);
+    if (spark < 5) return spark === 0 ? "@" : "+";
+    return " ";
+  }).join("")
+).join("\n");
+
 function HeroIdentity() {
   return (
     <div className="hero-identity">
-      <div className="identity-mark" aria-hidden="true">
-        <svg viewBox="0 0 112 112" width="112" height="112">
-          <rect x="5" y="5" width="102" height="102" rx="22" fill="none" stroke="currentColor" strokeOpacity=".36"/>
-          <path d="M35 28h13v44h25v13H35Z" fill="currentColor"/>
-          <circle cx="79" cy="42" r="7" fill="#c8ff67"/>
-          <path d="M79 25v7m0 20v7M62 42h7m20 0h7" stroke="#c8ff67" strokeWidth="1.3"/>
-        </svg>
-      </div>
-      <div className="identity-name"><span>LIGHT</span><span aria-hidden="true">.</span></div>
-      <div className="identity-handle code">@ZERO1zx1</div>
+      <pre className="identity-ascii" aria-hidden="true">{asciiLogo}</pre>
+      <span className="identity-name">LIGHT<span>.</span></span>
+      <span className="identity-handle code">@ZERO1zx1</span>
     </div>
   );
 }
@@ -89,18 +92,26 @@ export default function App() {
     </header>
     <main id="main">
       <section className="hero wrap" aria-labelledby="title">
-        <div className="hero-copy">
-          <p className="code hero-kicker"><span className="dot"/> МОНГОЛ · UTC+8</p>
-          <h1 id="title">Ууганбаяр<span className="point">.</span></h1>
-          <p className="hero-lede">Веб интерфэйс ба жижиг хэрэгсэл бүтээдэг хөгжүүлэгч.</p>
-          <p className="hero-note">React, TypeScript, Python дээр ажилладаг. Зайнаас ажиллах болон нээлттэй эхийн төсөлд хамтрах боломж хайж байна.</p>
-          <div className="hero-actions">
-            <a className="primary" href="#projects">Төслүүдийг үзэх <Arrow/></a>
-            <a className="secondary" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a>
-            <a className="hero-github" href={profile.github}>GitHub <Arrow diag/></a>
+        <div className="hero-terminal">
+          <div className="terminal-bar" aria-hidden="true">
+            <span><b>›_</b> light@portfolio: ~</span><span>01 / PROFILE</span>
           </div>
+          <div className="terminal-body">
+            <HeroIdentity/>
+            <div className="hero-copy">
+              <p className="code hero-kicker" aria-hidden="true"><span>$</span> whoami<span className="terminal-cursor">_</span></p>
+              <h1 id="title">Ууганбаяр<span className="point">.</span></h1>
+              <p className="hero-lede">Веб интерфэйс ба жижиг хэрэгсэл бүтээдэг хөгжүүлэгч.</p>
+              <p className="hero-note">React, TypeScript, Python дээр ажилладаг. Зайнаас ажиллах болон нээлттэй эхийн төсөлд хамтрах боломж хайж байна.</p>
+              <div className="hero-actions">
+                <a className="primary" href="#projects">Төслүүдийг үзэх <Arrow/></a>
+                <a className="secondary" href="/pdf/Uuganbayar-CV.pdf">CV (PDF) <Arrow diag/></a>
+                <a className="hero-github" href={profile.github}>GitHub <Arrow diag/></a>
+              </div>
+            </div>
+          </div>
+          <div className="terminal-foot code"><span><i aria-hidden="true"/> МОНГОЛ · UTC+8</span><span>PORTFOLIO / 2026</span></div>
         </div>
-        <HeroIdentity/>
       </section>
 
       <section className="work wrap" id="projects" aria-labelledby="work-title">
