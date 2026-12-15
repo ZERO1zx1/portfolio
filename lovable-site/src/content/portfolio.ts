@@ -1,5 +1,3 @@
-import volttray from "@/assets/volttray.webp.asset.json";
-
 export const site = {
   name: "Light Dev Studio",
   owner: "Light",
@@ -67,7 +65,7 @@ export const projects: Project[] = [
       { label: "App site", href: "https://zero1zx1.github.io/VoltTray_app/" },
     ],
     image: {
-      src: volttray.url,
+      src: "/volttray.webp",
       width: 400,
       height: 480,
       alt: "VoltTray tray popup listing devices and their battery levels, shown with sample data",

@@ -939,6 +939,23 @@
       gap: 20px;
     }
   }
+  @media (width <= 420px) {
+    .header-row {
+      flex-wrap: wrap;
+      column-gap: 16px;
+      row-gap: 0;
+      padding-block: 4px;
+    }
+    .header .brand,
+    .header nav a {
+      min-height: 44px;
+      align-items: center;
+    }
+    .header nav {
+      flex-wrap: wrap;
+    }
+  }
+
   @media (width <= 690px) {
     .wrap {
       width: calc(100% - 36px);
@@ -948,7 +965,7 @@
     }
     .header-row {
       min-height: 54px;
-      gap: 10px;
+      column-gap: 10px;
     }
     .header nav {
       font-size: 0.78rem;
